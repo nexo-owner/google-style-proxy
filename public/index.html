@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A clean search homepage and local proxy learning demo.">
+  <title>Search</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="top-link" href="/demo">Local demo</a>
+    <a class="top-link" href="https://www.google.com" target="_blank" rel="noopener noreferrer">Google Search</a>
+    <span class="avatar" aria-label="Search demo">S</span>
+  </header>
+
+  <main class="hero">
+    <a class="wordmark" href="/" aria-label="Search home">
+      <span class="word-blue">S</span><span class="word-red">e</span><span class="word-yellow">a</span><span class="word-blue">r</span><span class="word-green">c</span><span class="word-red">h</span>
+    </a>
+    <p class="subtitle">A simple place to start exploring.</p>
+
+    <form class="search-form" action="https://www.google.com/search" method="get" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      <input id="query" name="q" type="search" autocomplete="off" spellcheck="false" aria-label="Search the web" placeholder="Search the web">
+      <button class="clear-button" id="clear" type="button" aria-label="Clear search" hidden>×</button>
+      <button class="search-submit" type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14 0M13 5l7 7-7 7"></path></svg>
+      </button>
+    </form>
+
+    <div class="actions">
+      <button class="pill-button" id="search-button" type="button">Search the web</button>
+      <a class="pill-button" href="/proxy/demo">Open local proxy demo</a>
+    </div>
+    <p class="hint" id="hint" aria-live="polite">Try the local demo to see the server route working.</p>
+  </main>
+
+  <footer class="footer">
+    <span>Search starter project</span>
+    <span><a href="/health">Server status</a><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+  </footer>
+</body>
+</html>
