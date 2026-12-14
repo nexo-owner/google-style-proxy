@@ -1,0 +1,12 @@
+{
+  "name": "google-style-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Google-inspired search homepage and fixed local proxy demo",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
