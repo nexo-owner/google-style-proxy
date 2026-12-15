@@ -1,8 +1,8 @@
 {
-  "name": "google-style-proxy",
-  "version": "1.0.0",
+  "name": "spawn-domain-preview",
+  "version": "2.0.0",
   "private": true,
-  "description": "A Google-inspired search homepage and fixed local proxy demo",
+  "description": "A restricted, read-only preview proxy for spawn.co and its subdomains",
   "scripts": {
     "start": "node main.js"
   },
