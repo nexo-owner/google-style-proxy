@@ -42,6 +42,7 @@ const APP_CSP = [
 
 const PROXY_CSP = [
   "default-src * data: blob:",
+  "sandbox allow-scripts allow-forms allow-popups allow-downloads",
   "script-src * 'unsafe-inline' 'unsafe-eval' blob:",
   "style-src * 'unsafe-inline'",
   "img-src * data: blob:",
