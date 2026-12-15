@@ -1,45 +1,65 @@
-# Search — Google-style proxy demo
+# Relay — Spawn domain preview
 
-A clean, Google-inspired search homepage with a small Node.js server and a **fixed local demo route**. This is a starter project for learning how browser requests and server-side routing work.
+A polished browser interface with a restricted Node.js HTTPS preview gateway for:
+
+- spawn.co
+- *.spawn.co (all subdomains)
+
+The server does **not** accept arbitrary destination websites.
 
 ## Run in GitHub Codespaces
 
-1. Open the repository in Codespaces.
+1. Open this repository in Codespaces.
 2. Open **Terminal → New Terminal**.
 3. Run:
 
-```bash
-npm start
-```
+   ```bash
+   npm start
+   ```
 
-4. Open the **Ports** tab. If port **3000** is not listed, forward port 3000.
-5. Click the forwarded address. The homepage is served by `main.js`.
+4. Open the **Ports** tab and make sure port **3000** is forwarded.
+5. Open the forwarded address.
 
-## Local run
+No extra npm packages are required. Node.js 18 or newer is required.
 
-Requires Node.js 18 or newer:
+## How to use it
 
-```bash
-npm start
-```
+The address bar accepts spawn.co or an HTTPS URL on spawn.co or one of its subdomains, for example:
 
-Then visit http://localhost:3000.
+- https://spawn.co/
+- https://www.spawn.co/
+- https://subdomain.spawn.co/
 
-## Included routes
+The server checks the destination hostname on every request and redirect. It also rejects non-public DNS results, uses HTTPS, limits redirects and response size, and only forwards GET and HEAD requests.
 
-- `/` — search homepage
-- `/health` — server health check
-- `/demo` — local example page
-- `/proxy/demo` — fixed local demonstration route
+## Important feature limitations
 
-The demo route is intentionally fixed to this application. It does not accept arbitrary destination URLs or act as an open proxy.
+This is a **read-only preview gateway**, not a complete replacement for the official Spawn website. It does not forward:
 
-## Search
+- passwords, cookies, authorization headers, or account sessions
+- form submissions or other POST requests
+- redirects to domains outside spawn.co
 
-The search form opens results through Google Search. It is a search shortcut, not a Google service or an impersonation of Google's website.
+Because of those restrictions, sign-in, account changes, game creation, real-time multiplayer, and some interactive features may not work in the preview. Use the official site directly for account or interactive features.
 
-## Safety and deployment
+## Routes
 
-- Only use proxy functionality with sites and systems you own or have permission to test.
-- Do not add arbitrary-URL forwarding, login/session capture, or access-control bypasses.
-- This starter is for local learning. Do not expose it as a public proxy service.
+- / — Relay interface
+- /health — service status and current allowlist
+- /proxy/spawn.co/ — Spawn preview
+- /proxy/<subdomain>.spawn.co/ — allowed subdomain preview
+
+## Security notes
+
+- This project is deliberately restricted to spawn.co and its subdomains. Do not add arbitrary-URL forwarding.
+- Do not add cookie, password, or authorization-header forwarding.
+- Do not use the gateway to evade school, workplace, website, or network access rules. Only use it where the site owner and the network administrator permit it.
+- The repository is public. Never commit passwords, tokens, private keys, or other secrets.
+- The preview iframe is sandboxed and does not share its origin with the displayed page.
+
+## Project structure
+
+- main.js — HTTP server, destination allowlist, HTTPS forwarding, and response rewriting
+- public/index.html — browser interface
+- public/style.css — responsive styling
+- public/app.js — address bar and preview controls
